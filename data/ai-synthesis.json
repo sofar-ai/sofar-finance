@@ -1,308 +1,320 @@
 {
   "calibration_notes": {
-    "pattern_acknowledgment": "Recent intraday calls (last 10) averaged 33% confidence with mixed directional results. The 'NEUTRAL\u2192DOWN' calls on SPY/QQQ missed slight bounces due to stale quote reliance. I am correcting by deriving SPY from live SPX spot (732.95) and tightening ranges to reflect the PINNED regime's compression.",
-    "conviction_audit": "Overall accuracy 52.9%. PINNED regime backtests show 63.0% accuracy. HIGH tier is not yet validated for this specific cycle, so I cap confidence at MEDIUM (65%) unless flow + GEX + regime fully converge. Threshold for HIGH today: 75%.",
-    "target_bias_correction": "Previous targets suffered from 0.46% stale SPY quote error. Correction: Derive SPY as $732.95. Apply regime-specific tight targets (intraday \u22640.5%, next-day \u22641.0%) to prevent overshoot in a low-vol, positive-GEX environment.",
-    "regime_adjustment": "Detected PINNED regime (Positive GEX + Contango). Track record: 63.0% accuracy, Sharpe 5.58. Strategy shifts to MEAN_REVERSION with BULLISH preference. Confidence set to MEDIUM. Targets compressed. Dealer hedging (buy dips/sell rips) dominates directional expansion.",
+    "pattern_acknowledgment": "All 10 recent predictions were labeled NEUTRAL (SPY, QQQ, AMD, META, NVDA), which breaks the 20% NEUTRAL cap. The NEUTRAL\u2192DOWN SPY and QQQ calls at 34% confidence were marked wrong after -0.20% moves. NEUTRAL\u2192UP on AMD (+0.45%) and META (+0.15%) also moved directionally. Abstaining cost decisiveness, so I now pick a side on every ticker. Targets were accurate (errors 0.02-0.54%), so the problem is direction, not level.",
+    "conviction_audit": "Overall accuracy is 52.9% (intraday 48.9%, next-day 52.8%, 30-day 69.1%). There is no HIGH-tier outperformance evidence, and fewer than 5 scored predictions are available. HIGH threshold today is not met, so confidence is capped at about 33% intraday, 40% next-day, and 55% for 30-day.",
+    "target_bias_correction": "Recent targets sat within 0.02-0.54% of the outcome, but both the SPY and QQQ 18:45 targets were above the realized price. That is a slight overshoot-up bias. I anchor SPY at the 7350 call wall (SPY \u2248 735) as a ceiling and do not extrapolate above it intraday. Quote reconciliation: SPY quote $731.48 vs SPX 7349.08/10 = $734.91 is a 0.47% gap, above the 0.3% tolerance. I trust SPX spot and use a derived SPY of about $734.9. The QQQ quote ($677.99) is scaled by the same gap to about $681, and its reliability is low because it is far below the $737 seen in prior-cycle history.",
+    "regime_adjustment": "Regime is PINNED (positive GEX $495M, contango +3.8%), but classifier confidence is only 21%. Dec 18 was monthly opex, so some gamma has rolled off. The backtest shows 63% accuracy and a bullish lean (63.4% bullish vs 61.5% bearish), so I use MEAN_REVERSION with tight targets (intraday \u22640.5%, next-day \u22641.0%). Spot is right at the call wall, which caps upside near-term. The low_vol_uptrend track record is not provided, so I treat it as unverified.",
     "specific_changes": [
-      "Replace stale SPY quote ($729.58) with derived SPY ($732.95) from SPX spot to eliminate 0.46% pricing error.",
-      "Compress intraday target range to \u00b10.5% to align with PINNED regime's realized vol suppression.",
-      "Increase options_flow weight to 0.25 given $2.88B call premium dominance, offsetting stale headline noise."
+      "Replace NEUTRAL with low-confidence directional calls (30-40%). The NEUTRAL label scored wrong on SPY and QQQ at 34% while price drifted -0.20%.",
+      "Anchor SPY to SPX-derived price ($734.9) instead of the lagging quote, and use the 7350 call wall and 7250 put wall as the target ceiling and floor.",
+      "Upweight GEX and vix_structure and downweight raw price_data, because attribution feedback flagged vix_structure as underweighted and price_data as overweighted in the last cycle."
     ]
   },
-  "calibration_summary": "Correcting for stale SPY pricing and recent directional misses by anchoring to live SPX spot ($732.95) and compressing targets to \u00b10.5% intraday. PINNED regime dictates mean-reversion bias; bullish calls favored at MEDIUM confidence (65%) given dealer gamma hedging compression and dominant call premium ($2.88B).",
+  "calibration_summary": "Ten straight NEUTRAL labels breached the abstention cap and scored poorly on direction, so I now commit to a low-confidence bullish lean in the pinned regime. SPY is derived from SPX (about $734.9) because the quote is 0.47% off, and targets are capped by the 7350 call wall and floored by the 7250 put wall.",
   "intraday": {
     "signal": "BULLISH",
-    "confidence": 65,
-    "summary": "Positive GEX ($365M) and contango VIX structure force dealer hedging that suppresses volatility and supports mean reversion. Heavy call premium ($2.88B) and deep ITM stock replacement flows on NVDA/MU/AAPL confirm institutional accumulation. Expect compressed upside drift as spot gravitates toward the $7400 SPX call wall.",
-    "key_driver": "Dealer gamma hedging compression in PINNED regime",
-    "primary_driver": "vol_regime",
+    "confidence": 32,
+    "summary": "Quotes are as of 18:13 ET, after the close, so the next 2 hours are mostly after-hours drift. SPX 7349 sits on the 7350 call wall in a positive-GEX pin, which limits upside. Options flow is bullish (P/C 0.537, calls $1.86B vs puts $1.00B), so I expect a slight upward drift capped near SPY 735.",
+    "key_driver": "Positive GEX pin at call wall 7350 with bullish flow skew",
+    "primary_driver": "regime",
     "predicted_prices": {
-      "SPY": 735.15,
-      "QQQ": 676.27,
-      "IWM": 267.31,
-      "NVDA": 141.5,
-      "AAPL": 340.53
+      "SPY": 735.0,
+      "QQQ": 681.3,
+      "IWM": 267.7,
+      "NVDA": 141.6,
+      "AAPL": 342.2
     },
     "predicted_range": [
-      732.0,
-      735.5
+      734.2,
+      735.6
     ],
-    "price_target_basis": "Call wall at $7400 on SPX ($365M net GEX flip at 7000) + derived SPY $732.95 from live SPX spot to correct stale quote error",
+    "price_target_basis": "KEY LEVEL: SPX call wall 7350 \u2192 SPY \u2248 735 (SPX 7349.08/10 = 734.91 derived). SPX/SPY quote mismatch 0.47% >0.3%, so SPX spot is trusted. Put wall 7250 \u2192 SPY 725 is the floor.",
     "regime_strategy": "MEAN_REVERSION"
   },
   "next_day": {
     "signal": "BULLISH",
-    "confidence": 60,
-    "summary": "Continued positive gamma exposure and contango VIX curve will likely sustain dealer-induced support. Intraday compression sets up a mild next-day expansion as hedging flows unwind. Bullish bias maintained but confidence lowered slightly to account for holiday-shortened week liquidity.",
-    "key_driver": "Positive GEX sustaining dealer support",
-    "primary_driver": "gex",
+    "confidence": 40,
+    "summary": "Pinned regime with contango and bullish flow favors a modest upward drift on Dec 22 Tuesday, with dealers buying dips toward 7250-7300. The 10Y at 5.01% and the call wall at 7350 cap the move, so I expect a grind of about 0.1-0.3% rather than a breakout.",
+    "key_driver": "Positive GEX ($495M) with VIX 17.0 in contango (+3.8%)",
+    "primary_driver": "regime",
     "predicted_prices": {
-      "SPY": 736.5,
-      "QQQ": 677.5,
-      "IWM": 267.8,
-      "NVDA": 142.1,
-      "AAPL": 341.2
+      "SPY": 736.0,
+      "QQQ": 682.5,
+      "IWM": 268.5,
+      "NVDA": 142.5,
+      "AAPL": 343.0
     },
     "predicted_range": [
       731.5,
-      737.0
+      738.5
     ],
-    "price_target_basis": "Call wall at $7400 on SPX ($365M net GEX flip at 7000) + derived SPY $732.95 from live SPX spot to correct stale quote error",
+    "price_target_basis": "PUT/CALL WALL: call wall SPX 7350 (SPY \u2248 735) as resistance, put wall 7250 (SPY \u2248 725) as support. The target is slightly above the wall (+0.15%), reflecting the bullish P/C of 0.537.",
     "regime_strategy": "MEAN_REVERSION"
   },
   "long_term": {
     "signal": "BULLISH",
-    "confidence": 70,
-    "summary": "30-day outlook remains meaningfully bullish (74% base rate) supported by positive GEX regime, falling VIX structure, and institutional deep ITM call accumulation. Macro headwinds (yields, DXY) are priced in; gamma hedging will dampen downside volatility while allowing gradual upside drift toward the $7400 call wall.",
-    "key_driver": "Positive GEX regime + institutional call accumulation",
-    "primary_driver": "options_flow",
+    "confidence": 55,
+    "summary": "The base rate favors up months (~62% monthly, 30-day model accuracy 69.1%). Pinned positive gamma, contango, and bullish flow support drift higher. Headwinds are the 10Y at 5.01%, DXY 106.2, and a 10Y-3M spread of about 70bp, plus the 30Y at 5.40%, so I keep confidence moderate and the target modest.",
+    "key_driver": "Positive base rate with a supportive vol structure (contango, positive GEX)",
+    "primary_driver": "regime",
     "predicted_prices": {
-      "SPY": 742.0,
-      "QQQ": 682.0,
-      "IWM": 270.5,
-      "NVDA": 145.0,
-      "AAPL": 344.5
+      "SPY": 745.0,
+      "QQQ": 695.0,
+      "IWM": 272.0,
+      "NVDA": 148.0,
+      "AAPL": 350.0
     },
     "predicted_range": [
-      728.0,
-      745.0
+      722.0,
+      758.0
     ],
-    "price_target_basis": "Call wall at $7400 on SPX ($365M net GEX flip at 7000) + derived SPY $732.95 from live SPX spot to correct stale quote error",
+    "price_target_basis": "HISTORICAL REGIME ANALOG: pinned regime backtest 63.0% accuracy (800 days), bullish calls 63.4%. Target is about +1.4% from derived SPY 734.9, above the 7350 call wall. The lower range bound sits just below put wall SPY 725.",
     "regime_strategy": "MEAN_REVERSION"
   },
-  "news_impact": "AI commercialization headlines (OpenAI Voyager, Amazon AI deal) provide underlying sentiment support for tech/growth. Macro headlines (rising 10Y yields, DXY strength, Iran/Hormuz tensions) create mild headwinds but are largely absorbed by the PINNED regime's dealer hedging mechanics. No earnings risk in next 3 days.",
-  "options_flow_impact": "Dominant bullish flow ($2.88B calls vs $1.42B puts, P/C 0.494) confirms institutional accumulation. Deep ITM call buying on NVDA ($42M), TSLA ($43.95M), and QQQ ($16.2M) signals synthetic long positioning. Heavy put buying on AAPL ($26.94M) reflects profit-taking/hedging rather than directional conviction, consistent with PINNED regime dynamics.",
+  "news_impact": "Headlines are mixed. AI export-control bills (House passed, sent to Trump) and the Nvidia scandal fallout are a semiconductor headline risk. The 10Y retaking 5% is a valuation headwind for growth. Consumer caution (Christmas tree indicator) and the 'Safe Haven Was Cash' theme add mild defensive tone. Offsets are AI product-launch strength (Alphabet) and dip-buy calls on Micron and CrowdStrike. Headlines skew negative by nature, so I give them low weight.",
+  "options_flow_impact": "Aggregate flow is bullish: P/C 0.537, calls $1.86B vs puts $1.00B across 12,105 trades. SPX/SPXW premium is 90%+ multileg and mostly floor-traded, which points to institutional spread and hedge structure rather than directional bets. The largest SPX prints are a 6700/6650 put spread (SELL 6700 / BUY 6650, Jul 2027, about $0.5M each), which is a hedging structure. Deep ITM calls on AMD ($51.8M) and NVDA ($28.8M) are bullish stock-replacement signals. MU has a $7.68M call wall at $750. Single-name ISO is under 1%, so there is no sign of aggressive informed sweeping.",
   "risks": [
-    "Holiday-shortened liquidity amplifying intraday whipsaws",
-    "10Y yield spike (>5.05%) triggering rate-sensitive tech rotation",
-    "Geopolitical escalation in Hormuz disrupting risk appetite"
+    "10Y yield at 5.01% (30Y 5.40%) could push higher and hit growth and tech valuations, as QQQ is sensitive to roughly 10bp yield moves",
+    "AI chip export-control legislation and the Nvidia scandal could trigger a semiconductor sell-off, hitting QQQ and NVDA/AMD/MU",
+    "Post-opex gamma roll-off (Dec 18 monthly expiry) and holiday-thin liquidity could weaken the pin and widen ranges; classifier confidence is only 21%",
+    "Data inconsistency: the SPY quote is 0.47% below the SPX-derived value, and QQQ/NVDA/AMD quotes differ sharply from earlier cycles' prices, so price anchors may be stale"
   ],
   "benchmarks": {
     "SPY": {
       "intraday_bias": "BULLISH",
       "next_day_bias": "BULLISH",
       "long_term_bias": "BULLISH",
-      "analysis": "Derived SPY price $732.95 (from SPX 7329.49) corrects stale quote error. Positive GEX ($365M) and contango VIX force dealer hedging that compresses volatility and supports mean reversion. Call wall at $7400 acts as magnet/resistance. Bullish bias maintained with tight targets.",
-      "key_driver": "Dealer gamma hedging compression",
-      "primary_driver": "vol_regime",
-      "conflicting_signals": "Rising 10Y yields (5.018%) and strong DXY (106.095) create mild macro headwinds, but PINNED regime mechanics override short-term rate sensitivity.",
-      "predicted_price_2h": 735.15,
-      "predicted_price_nextday": 736.5,
-      "predicted_price_30d": 742.0,
+      "analysis": "SPX 7349.08 implies SPY \u2248 $734.9, while the quote shows $731.48. I trust SPX per the reconciliation rule. Spot is pinned at the 7350 call wall with the put wall at 7250 and net GEX +$495M. Flow is bullish (P/C 0.537). Mean reversion implies limited upside intraday, a modest drift higher next day, and a positive 30-day base rate.",
+      "key_driver": "Call wall 7350 / put wall 7250 pin with positive GEX",
+      "primary_driver": "regime",
+      "conflicting_signals": "CAG 0.98 BEAR-DELUDED (mild contrarian bearish: complacency, Fear z=-1.11); spot at call wall = resistance; 10Y 5.01% headwind; DXY 106.2",
+      "predicted_price_2h": 735.0,
+      "predicted_price_nextday": 736.0,
+      "predicted_price_30d": 745.0,
       "predicted_range_2h": [
-        732.0,
-        735.5
+        734.2,
+        735.6
       ],
       "predicted_range_nextday": [
         731.5,
-        737.0
+        738.5
       ],
-      "price_target_basis": "Call wall at $7400 on SPX ($365M net GEX flip at 7000) + derived SPY $732.95 from live SPX spot to correct stale quote error"
+      "price_target_basis": "SPX call wall 7350 \u2192 SPY 735; put wall 7250 \u2192 SPY 725; SPX/10 = 734.91 derived (quote $731.48 is 0.47% off)"
     },
     "QQQ": {
       "intraday_bias": "BULLISH",
       "next_day_bias": "BULLISH",
       "long_term_bias": "BULLISH",
-      "analysis": "QQQ at $674.25 benefits from heavy deep ITM call accumulation ($16.2M synthetic longs) and positive GEX regime. Tech/growth sensitivity to rates is dampened by dealer hedging. Expect compressed upside drift toward $677.",
-      "key_driver": "Deep ITM call accumulation + positive GEX",
-      "primary_driver": "options_flow",
-      "conflicting_signals": "DXY strength (106.095) typically pressures tech, but PINNED regime's vol suppression neutralizes short-term currency headwinds.",
-      "predicted_price_2h": 676.27,
-      "predicted_price_nextday": 677.5,
-      "predicted_price_30d": 682.0,
+      "analysis": "QQQ is $677.99 on the quote, about $681 when scaled by the SPY/SPX gap. QQQ options flow is $1.26B, 71% multileg, so it is largely spread and hedge structure. A bullish lean follows the SPY pin, but the quote is far below earlier-cycle QQQ prices, so confidence is low. Rate sensitivity (10Y at 5.01%) is the main drag.",
+      "key_driver": "Index-level positive GEX plus bullish aggregate flow",
+      "primary_driver": "regime",
+      "conflicting_signals": "10Y yield at 5% is a headwind for growth; AI chip export-control headlines; stale or inconsistent QQQ quote",
+      "predicted_price_2h": 681.3,
+      "predicted_price_nextday": 682.5,
+      "predicted_price_30d": 695.0,
       "predicted_range_2h": [
-        673.5,
-        677.0
+        680.0,
+        682.4
       ],
       "predicted_range_nextday": [
-        672.5,
-        678.5
+        677.0,
+        686.0
       ],
-      "price_target_basis": "Call wall at $7400 on SPX ($365M net GEX flip at 7000) + derived SPY $732.95 from live SPX spot to correct stale quote error"
+      "price_target_basis": "SPX call wall 7350 translated to QQQ via the same SPX/SPY gap adjustment (quote $677.99 \u00d7 1.0047 \u2248 $681.2); put-wall-equivalent floor about -1.4% (\u2248 $672)"
     }
   },
   "tickers_to_watch": [
-    {
-      "ticker": "MU",
-      "intraday_bias": "BULLISH",
-      "next_day_bias": "BULLISH",
-      "long_term_bias": "BULLISH",
-      "reasoning": "Call wall at $700 ($13.00M OTM call premium) provides strong structural support. Deep ITM call activity ($107.8M total flow) and positive GEX regime favor mean-reversion upside. Micron's earnings cycle resilience supports accumulation.",
-      "key_driver": "Call wall at $700 + positive GEX",
-      "primary_driver": "gex",
-      "conflicting_signals": "Heavy deep ITM put selling ($61k premium) suggests some profit-taking, but call wall dominance overrides.",
-      "predicted_price_2h": 498.5,
-      "predicted_price_nextday": 499.8,
-      "predicted_price_30d": 505.0,
-      "predicted_range_2h": [
-        496.0,
-        499.0
-      ],
-      "price_target_basis": "Call wall at $700 ($13.00M OTM call premium) + PINNED regime compression"
-    },
     {
       "ticker": "NVDA",
       "intraday_bias": "BULLISH",
       "next_day_bias": "BULLISH",
       "long_term_bias": "BULLISH",
-      "reasoning": "$42.05M in deep ITM calls ($75\u2013$121 range) signals aggressive synthetic long positioning. Positive GEX regime supports dealer-led mean reversion. AI commercialization headlines provide sentiment tailwind.",
-      "key_driver": "Deep ITM call accumulation + AI headlines",
-      "primary_driver": "options_flow",
-      "conflicting_signals": "Rising 10Y yields create mild rate sensitivity, but PINNED regime vol suppression mitigates downside.",
-      "predicted_price_2h": 141.5,
-      "predicted_price_nextday": 142.1,
-      "predicted_price_30d": 145.0,
+      "reasoning": "$28.81M of deep ITM calls ($80-$125 strikes) signals stock-replacement long positioning, against only $4.69M of deep ITM puts. NVDA options flow is $938.7M with 24% cross and 40% floor, which points to institutional blocks. The export-control bills are a headline risk, so confidence stays low.",
+      "key_driver": "Deep ITM call premium $28.8M vs $4.7M puts",
+      "primary_driver": "flow",
+      "conflicting_signals": "House passed AI export-control bills amid Nvidia scandal fallout; U.S.-China trade truce risk; quote ($141.44) is inconsistent with earlier-cycle prices",
+      "predicted_price_2h": 141.6,
+      "predicted_price_nextday": 142.5,
+      "predicted_price_30d": 148.0,
       "predicted_range_2h": [
-        140.5,
-        142.0
+        140.9,
+        142.3
       ],
-      "price_target_basis": "Call wall at $7400 on SPX ($365M net GEX flip at 7000) + derived SPY $732.95 from live SPX spot to correct stale quote error"
+      "price_target_basis": "OPTIONS FLOW: deep ITM call cluster $28.81M ($80-$125 strikes, avg 22% ITM) as directional weight; price anchored to quote $141.44 with a \u00b10.5% range for the pinned regime"
+    },
+    {
+      "ticker": "AMD",
+      "intraday_bias": "BULLISH",
+      "next_day_bias": "BULLISH",
+      "long_term_bias": "BULLISH",
+      "reasoning": "$51.77M of deep ITM calls ($210-$450) outweighs $28.99M of deep ITM puts, and AMD total flow is $349.6M with 45% multileg. The net lean is bullish stock replacement, with the puts likely hedging, so confidence is low.",
+      "key_driver": "Deep ITM calls $51.8M vs deep ITM puts $29.0M",
+      "primary_driver": "flow",
+      "conflicting_signals": "$29M deep ITM puts (74% ITM) read as bearish conviction or hedge; semiconductor sector cycling; quote ($504.94) is far below earlier-cycle price ($605)",
+      "predicted_price_2h": 505.5,
+      "predicted_price_nextday": 509.0,
+      "predicted_price_30d": 530.0,
+      "predicted_range_2h": [
+        501.5,
+        509.0
+      ],
+      "price_target_basis": "OPTIONS FLOW: deep ITM call premium $51.77M vs $28.99M puts; price anchored to quote $504.94 with \u00b10.7% intraday range"
     }
   ],
   "trade_ideas": [
     {
-      "idea": "Long MU calls to capture mean-reversion upside toward call wall",
-      "ticker": "MU",
+      "idea": "Buy SPY dip-to-support calls in the pinned regime, with positive GEX dealers buying dips toward the put wall",
+      "ticker": "SPY",
       "type": "calls",
       "timeframe": "next-day",
-      "thesis": "PINNED regime favors mean reversion. Call wall at $700 ($13M premium) provides structural magnet. Deep ITM call flow confirms institutional accumulation. Tight targets align with vol compression.",
-      "risk": "Holiday liquidity whipsaw or sudden 10Y yield spike breaking rate-sensitive tech.",
-      "instrument": "MU $700 calls exp 20270115",
-      "entry_zone": "496.00 - 497.50",
-      "stop_invalidation": "494.00",
-      "target": "502.00",
-      "risk_reward": "1:2.8"
+      "thesis": "Positive GEX of $495M, VIX 17.0 in contango, and bullish flow (P/C 0.537) favor mean reversion up from dips, with the call wall at SPX 7350 (SPY 735) as the first target.",
+      "risk": "Spot is already at the call wall, so upside is capped. Post-opex gamma roll-off and the 10Y above 5% could break the pin to the downside.",
+      "instrument": "SPY $735 calls exp Jan 15, 2027",
+      "entry_zone": "SPY $729-$733 (pullbacks toward the put wall at 725)",
+      "stop_invalidation": "SPY closes below $724 (just under the 7250 SPX put wall)",
+      "target": "SPY $740",
+      "risk_reward": "1:1.8"
+    },
+    {
+      "idea": "Long NVDA stock or calls on pullbacks, following deep ITM call stock-replacement flow",
+      "ticker": "NVDA",
+      "type": "calls",
+      "timeframe": "30-day",
+      "thesis": "$28.8M deep ITM calls vs $4.7M puts and floor/cross blocks show institutional long positioning. Policy headlines are the main risk, so size small.",
+      "risk": "AI export-control legislation or scandal fallout could drive a sharp sell-off.",
+      "instrument": "NVDA $145 calls exp Jan 15, 2027",
+      "entry_zone": "NVDA $138-$142",
+      "stop_invalidation": "NVDA closes below $134",
+      "target": "NVDA $150",
+      "risk_reward": "1:2.0"
     }
   ],
   "notable_divergences": [
     {
-      "ticker": "AAPL",
+      "ticker": "AMD",
       "signal": "BULLISH",
-      "flow_direction": "bearish",
-      "detail": "$26.94M deep ITM put premium vs $17.98M calls",
-      "description": "Heavy deep ITM put buying on AAPL appears bearish but aligns with PINNED regime hedging dynamics. Institutions are likely protecting profits while maintaining upside exposure via calls. Not a directional conviction signal.",
-      "inputs_conflicting": "flow vs regime",
+      "flow_direction": "mixed",
+      "detail": "$28.99M deep ITM puts (avg 74.4% ITM) against $51.77M deep ITM calls",
+      "description": "Large deep ITM put premium coexists with larger deep ITM calls. The puts are likely hedges or synthetic shorts on a long book, so the net skew is bullish but the hedging is sizable.",
+      "inputs_conflicting": "deep ITM put flow vs deep ITM call flow",
       "significance": "medium",
-      "expirations": [
-        "2027-01-15"
-      ]
+      "expirations": []
     }
   ],
   "earnings_warnings": {},
   "magnitude_flags": [
     {
-      "ticker": "MU",
+      "ticker": "SPX",
       "flag": "OUTSIZED_MOVE_EXPECTED",
-      "basis": "$13.00M call premium cluster at $700 strike + $107.8M total institutional flow"
+      "basis": "SPX alone is $9.73B of $18.2B total premium (SPXW another $2.57B); prior session was $40.0B (monthly opex Dec 18). Mostly 90%+ multileg, so this is structure and hedging rather than direction."
     },
     {
-      "ticker": "NVDA",
+      "ticker": "MU",
       "flag": "OUTSIZED_MOVE_EXPECTED",
-      "basis": "$42.05M deep ITM call accumulation + $94.8M total session flow"
+      "basis": "$7.68M OTM call wall at $750 (4 trades), plus $7.10M at $760; total MU flow $645.8M today and $1.41B prior session"
     }
   ],
   "signal_attribution": {
-    "primary_driver": "vol_regime",
+    "primary_driver": "gex",
     "weights": {
       "headlines": {
-        "weight": 0.05,
-        "values_cited": "AI commercialization headlines (OpenAI Voyager, Amazon AI deal) vs macro headwinds (10Y yield 5.018%, DXY 106.095)",
-        "influence": "Provides underlying sentiment support but regime mechanics dominate short-term pricing."
+        "weight": 0.08,
+        "values_cited": "25 headlines; top topics: AI chip export control, 10Y retaking 5%, consumer caution, Anthropic below $2T market cap",
+        "influence": "Mixed and mostly negative-skewed single-stock news; low weight due to negativity bias, used only to flag semiconductor policy risk."
       },
       "options_flow": {
-        "weight": 0.25,
-        "values_cited": "$2.88B call premium vs $1.42B puts (P/C 0.494) + $42M deep ITM calls on NVDA",
-        "influence": "Confirms institutional accumulation and supports bullish mean-reversion bias."
+        "weight": 0.18,
+        "values_cited": "P/C 0.537; calls $1864.4M vs puts $1001.6M; 12,105 trades; AMD deep ITM calls $51.77M vs puts $28.99M; NVDA deep ITM calls $28.81M",
+        "influence": "Bullish aggregate skew supports a bullish lean; SPX flow is 90%+ multileg and discounted as hedging."
       },
       "gex": {
         "weight": 0.2,
-        "values_cited": "Net GEX +$365M, GEX flip at 7000, call wall at 7400",
-        "influence": "Positive GEX forces dealer hedging (buy dips/sell rips), compressing vol and supporting upside."
+        "values_cited": "Net GEX +$495M, call wall 7350, put wall 7250, spot 7349.08, no flip",
+        "influence": "Positive gamma pins price at the call wall, capping upside and limiting range; defines the target ceiling and floor."
       },
       "vix_structure": {
-        "weight": 0.05,
-        "values_cited": "VIX 17.53, contango +4.2% (VX2/VX1)",
-        "influence": "Contango confirms low vol regime, validating PINNED strategy and tight targets."
+        "weight": 0.12,
+        "values_cited": "VIX 17.0; VX2/VX1 +3.8% contango",
+        "influence": "Contango confirms no stress, supporting dip-buying and the bullish lean. Attribution feedback flagged this as underweighted last cycle."
       },
       "vol_regime": {
-        "weight": 0.25,
-        "values_cited": "PINNED regime (Positive GEX + Contango), 63.0% backtested accuracy, Sharpe 5.58",
-        "influence": "Dictates MEAN_REVERSION strategy, BULLISH preference, and compressed target ranges."
+        "weight": 0.15,
+        "values_cited": "PINNED regime, confidence 21%; backtest 63.0% accuracy, bullish 63.4%; CAG 0.98 BEAR-DELUDED",
+        "influence": "Sets the mean-reversion strategy, bullish preference, and tight targets; low classifier confidence limits conviction."
       },
       "prediction_feedback": {
-        "weight": 0.0,
-        "values_cited": "Insufficient scored data this cycle; overall 52.9% acc",
-        "influence": "No specific feedback override applied; default to regime/flow signals."
+        "weight": 0.1,
+        "values_cited": "Intraday 48.9%, next-day 52.8%, 30-day 69.1%; last 10 calls all NEUTRAL, 2 SPY/QQQ calls marked wrong at 34%",
+        "influence": "Forces directional commitment, keeps confidence at 32-55%, and favors the 30-day bullish call."
       },
       "event_trees": {
-        "weight": 0.05,
-        "values_cited": "Iran/Hormuz tensions, Treasury yield rise nodes",
-        "influence": "Priced in; PINNED regime dampens geopolitical/rate sensitivity short-term."
+        "weight": 0.0,
+        "values_cited": "No event tree data provided this cycle",
+        "influence": "Weight is 0.00 because no event tree input is available."
       },
       "price_data": {
-        "weight": 0.15,
-        "values_cited": "Derived SPY $732.95 (from SPX 7329.49), QQQ $674.25, NVDA $140.94",
-        "influence": "Corrected pricing anchors targets; stale quote elimination prevents 0.46% error."
+        "weight": 0.17,
+        "values_cited": "SPX 7349.08 \u2192 SPY \u2248 734.91 vs quote 731.48 (0.47% gap); QQQ quote 677.99; 10Y 5.01%; DXY 106.15; low_vol_uptrend",
+        "influence": "SPX-derived anchor sets the SPY target; the quote discrepancy and the rates headwind keep conviction low."
       }
     },
     "weights_sum": 1.0,
-    "reasoning_chain": "PINNED regime (vol_regime 0.25) + positive GEX ($365M) forces dealer hedging that compresses realized vol and supports mean reversion \u2192 options_flow (0.25) confirms institutional accumulation ($2.88B calls) \u2192 price_data (0.15) corrected via SPX derivation prevents stale pricing error \u2192 vix_structure (0.05) contango validates low vol environment \u2192 headlines/event_trees (0.10) provide context but are overridden by gamma mechanics \u2192 bullish bias maintained with tight targets (\u22640.5% intraday) aligned to $7400 call wall."
+    "reasoning_chain": "Positive net GEX of $495M with spot at the 7350 call wall pins price and limits intraday range \u2192 VIX 17.0 in contango confirms calm and supports dip-buying \u2192 bullish aggregate flow (P/C 0.537) and deep ITM call stock replacement in NVDA and AMD tilt direction up \u2192 pinned regime backtests favor bullish calls at 63% \u2192 recent all-NEUTRAL calls scored poorly, so I commit to a bullish lean at low confidence (32% intraday, 40% next-day, 55% 30-day) with targets capped near the call wall and floored at the 7250 put wall."
   },
-  "generated_at": "2026-12-21T15:00:02Z",
-  "next_update": "2026-12-21T17:00:02Z",
+  "generated_at": "2026-12-21T23:13:23Z",
+  "next_update": "2026-12-22T01:13:23Z",
+  "model_used": "claude-sonnet-5-5",
   "prices_at_generation": {
-    "SPY": 729.58,
-    "QQQ": 674.2462,
-    "IWM": 266.78,
-    "AAPL": 339.85,
-    "NVDA": 140.94,
-    "TSLA": 394.225,
-    "META": 732.985,
-    "MSFT": 461.9,
-    "AMD": 496.99,
-    "AMZN": 269.08,
+    "SPY": 731.48,
+    "QQQ": 677.99,
+    "IWM": 267.59,
+    "AAPL": 342.01,
+    "NVDA": 141.44,
+    "TSLA": 391.54,
+    "META": 722.49,
+    "MSFT": 458.76,
+    "AMD": 504.94,
+    "AMZN": 269.62,
     "NKY": 61438.76,
     "KOSPI": 5290.34,
     "TAIEX": 39520.69,
     "TOPIX": 411.1,
-    "GOLD": 3650.2,
-    "SILVER": 42.36,
-    "WTI": 81.61,
-    "BRENT": 88.56,
-    "VIX": 17.66,
-    "10Y_YIELD": 5.018,
-    "30Y_YIELD": 5.409,
+    "GOLD": 3638.1,
+    "SILVER": 42.285,
+    "WTI": 81.7,
+    "BRENT": 88.73,
+    "VIX": 17.0,
+    "10Y_YIELD": 5.01,
+    "30Y_YIELD": 5.399,
     "3M_YIELD": 4.303,
-    "DXY": 106.095,
-    "captured_at": "2026-12-21T15:00:02Z",
-    "MU": 784.253
+    "DXY": 106.152,
+    "captured_at": "2026-12-21T23:13:23Z"
   },
   "regime": "low_vol_uptrend",
   "signal_snapshot": {
-    "pc_ratio": 0.494,
+    "pc_ratio": 0.537,
     "flow_sentiment": "BULLISH",
-    "top_flow_summary": "DELL $0.1M C, SOXL $0.1M P, SOXL $0.1M P",
-    "vix": 17.66,
+    "top_flow_summary": "SPX $0.5M P, SPX $0.5M P, SPX $0.2M P",
+    "vix": 17.0,
     "news_headlines": [
-      "Amazon strikes AI shopping deal with Instinct, ending ban on outside agents",
-      "Why I Cut My 2027 S&P 500 Target By 10% Despite Rising Earnings Estimates",
-      "OpenAI launches Voyager, bringing advanced models and capabilities to select companies"
+      "Nike ends lifetime deal with Kevin Durant",
+      "Apparently, The Safe Haven Was Cash",
+      "2027 Sector Outlook: The Scarcity Trade In An Age Of Abundant Intelligence"
     ],
     "regime": "low_vol_uptrend"
   },
   "data_sources": {
     "headlines_count": 25,
-    "trends_count": 11,
+    "trends_count": 10,
     "trends_sample": [
-      "AI Integration and Commercialization",
-      "Semiconductor Cycle Resilience",
-      "Macro Shifts and 2027 Outlook"
+      "AI Chip Export Control Geopolitics",
+      "Semiconductor Sector Cycling",
+      "Macro Concerns Over Corporate Profitability"
     ],
-    "flow_trades": 14501,
+    "flow_trades": 12105,
     "top_trades": 10,
     "sentiment": "BULLISH",
-    "pc_ratio": 0.494,
+    "pc_ratio": 0.537,
     "price_source": "Yahoo",
     "feedback_patterns": 0,
     "strike_clusters": true
