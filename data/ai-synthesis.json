@@ -1,338 +1,299 @@
 {
   "calibration_notes": {
-    "pattern_acknowledgment": "The last 10 outcomes were all intraday and mostly NEUTRAL at 30-34% confidence. The SPY and QQQ NEUTRAL\u2192DOWN calls at 18:45 scored WRONG even though the targets were within 0.22%, so price proximity was good but direction was not. Neutral abstention is capped at 20% of calls and earns little. Today I commit to a direction even at low confidence. The bull and bear cases are both stated: bear is CAG 1.05 BEAR-DELUDED, 10Y at 5.03%, and call wall 7430 right at spot; bull is positive GEX of $844M, VIX 14.95 in contango, and a bullish flow skew (P/C 0.487).",
-    "conviction_audit": "Overall accuracy is 52.9%, intraday 48.9%, next-day 52.8%, 30-day 69.1%. There is no evidence that the HIGH tier outperforms, so the threshold for HIGH today is not met. I cap intraday at 36%, next-day at 46% and 30-day at 58%.",
-    "target_bias_correction": "Recent targets were very close (errors 0.02-0.54%) but direction flipped on small moves, so the issue is direction, not magnitude. I keep targets tight (intraday <=0.3%, next-day <=0.6%) and place them just above spot, toward the call wall, instead of the tiny negative drift that failed. Quote reconciliation: SPX 7427.07 / 10 = 742.71 versus the SPY quote of 739.13, a 0.48% gap, so I trust SPX and anchor SPY at ~742.7.",
-    "regime_adjustment": "Regime is low_vol_uptrend with a PINNED vol regime (positive GEX $844M, contango +5.4%, VIX 14.95). Backtest shows PINNED at 63% accuracy with a bullish lean (63.4% bull vs 61.5% bear). I use mean reversion with a bullish tilt and tight ranges. Confidence stays low because the regime confidence is only 29% and today is a half-day (close 1:00 PM ET), leaving about 15 minutes of the 2-hour window.",
+    "pattern_acknowledgment": "The last 10 outcomes are all intraday and mostly NEUTRAL-labeled at 30-34% confidence. Several resolved as small DOWN/UP moves (SPY -0.20%, QQQ -0.20%, AMD +0.45%), and the SPY call was scored WRONG despite a 0.22% target error. Price targets were tight but direction was not committed. Today I commit to a direction, with a small lean, rather than hide in NEUTRAL. Recent history is not a one-direction streak, so no bias loop applies. The bull case is positive GEX, Santa-week seasonality and a CAG contrarian bullish edge. The bear case is a 5.03% 10Y yield, the leading-indicator downturn headline, and spot pinned against the $7,435 call wall.",
+    "conviction_audit": "Overall accuracy is 52.9%, so average confidence should be about 53%. I have no evidence that the HIGH tier beats the overall rate, so HIGH is off the table today. The ceiling is 62% for the 30-day call (69.1% historical 30-day accuracy), 52% for next-day (52.8% accuracy), and 33% for intraday (48.9% accuracy, and the cash session has closed).",
+    "target_bias_correction": "Recent targets sat within 0.02-0.54% of the outcome, so there is no systematic overshoot. The one miss was directional: NEUTRAL\u2192DOWN calls where price drifted down about 0.2%. Correction: I anchor the next-day target to the call wall (SPX 7,435, about SPY 743.5) with a slight upward offset instead of the spot price. Ranges stay inside the PINNED limit of \u22641.0% next-day.",
+    "regime_adjustment": "The regime is low_vol_uptrend and the vol regime is PINNED (net GEX +$806M, VIX 14.82, contango +5.3%). Backtest for PINNED is 63.0% accuracy, with bullish calls at 63.4% versus bearish at 61.5%. I use MEAN_REVERSION, a bullish lean, tight targets, and MEDIUM-or-lower confidence because the regime-confidence reading is only 28%. Spot is 4 points under the call wall and 31 above the put wall, so I expect a pin and fades of rips.",
     "specific_changes": [
-      "Replace NEUTRAL abstention with a low-confidence BULLISH lean tied to the PINNED backtest bias (bull 63.4%) and the 7430 call wall that sits just above spot.",
-      "Use the SPX-derived SPY (~742.7) instead of the stale 739.13 quote, and treat the next session as Monday 12/28 (12/25 is a market holiday) with thin post-holiday liquidity, which keeps next-day ranges at or below 1%.",
-      "Raise the weight of GEX and vol regime, the top-attributed inputs in the pinned regime, and lower the weight of price_data and headlines, which were overweighted in the last scored cycle."
+      "Quote reconciliation: the SPY quote of $740.23 differs from SPX/10 = $743.09 by 0.39%, which exceeds the 0.3% threshold. I trust SPX spot and anchor SPY targets to the derived $743.09. QQQ and NVDA quotes also differ sharply from earlier history ($737 and $231), so I treat them as unreliable and widen ranges slightly.",
+      "Calendar fix: Dec 24 is an early close and Dec 25 is a market holiday. The 'next-day' call therefore targets the next full session (Mon Dec 28), and the 2-hour intraday call is an after-hours drift call with minimal range.",
+      "I ignore the SPX deep-ITM $200-$1200 calls expiring 2027-01-15 as targets. They are 96% multileg and synthetic, so they carry no directional weight."
     ]
   },
-  "calibration_summary": "Prior neutral abstentions at 30-34% confidence yielded near-perfect price targets but missed direction, so I now commit to a low-confidence bullish lean in the PINNED regime (GEX +$844M, contango, VIX 14.95). SPY is anchored to SPX 7427 / 10 = 742.7 because the 739.13 quote diverges by 0.48%. Confidence stays capped (36/46/58) given 48.9% intraday accuracy, a half-day close, and the bear-deluded CAG of 1.05.",
+  "calibration_summary": "PINNED regime (net GEX +$806M, VIX 14.82 contango) with a bullish lean: bullish calls backtest at 63.4%, but confidence is capped at 33/52/62 because overall accuracy is 52.9%. The SPY quote was reconciled to SPX/10 = $743.09. Targets are tight against the SPX 7,435 call wall, and the next 'day' is the Dec 28 session because of the Christmas closure.",
   "intraday": {
     "signal": "BULLISH",
-    "confidence": 36,
-    "summary": "Christmas Eve is a half-day, closing at 1:00 PM ET, so only about 15 minutes remain. Spot 7427 sits just under the 7430 call wall and above the 7400 put wall, with positive GEX of $844M. Expect a pinned drift toward 7430, or SPY ~742.8. Upside is capped by the call wall.",
-    "key_driver": "Positive GEX pin between put wall 7400 and call wall 7430, with spot at 7427",
+    "confidence": 33,
+    "summary": "The regular session has closed (Christmas Eve early close, quotes at 18:35 ET), so only thin after-hours drift is possible. Spot SPX 7,430.93 sits 4 points under the 7,435 call wall, with positive GEX suppressing movement. Expect a flat-to-slightly-higher drift of at most 0.1-0.2% in SPY. Put/call ratio of 0.626 on $1.06B calls vs $0.67B puts is a mild tailwind.",
+    "key_driver": "Positive GEX pin near the 7,435 call wall with bullish put/call ratio 0.626",
     "primary_driver": "regime",
     "predicted_prices": {
-      "SPY": 742.8,
-      "QQQ": 680.6,
-      "IWM": 268.3,
-      "NVDA": 141.5,
-      "AAPL": 344.9
+      "SPY": 743.2,
+      "QQQ": 681.1,
+      "IWM": 268.2,
+      "NVDA": 141.9,
+      "AAPL": 345.8
     },
     "predicted_range": [
-      741.9,
-      743.6
+      742.4,
+      743.9
     ],
-    "price_target_basis": "Call wall 7430 (SPX) \u2248 SPY 743.0, and put wall 7400 \u2248 SPY 740.0. SPY is reconciled from SPX spot 7427.07 / 10 = 742.71 because the 739.13 quote disagrees by 0.48%.",
+    "price_target_basis": "KEY LEVEL: SPX call wall 7,435 (SPY-equivalent 743.5) and SPX spot 7,430.93 / 10 = SPY 743.09 as reconciled anchor. Put wall 7,400 (SPY-equivalent 740.0) is the lower bound.",
     "regime_strategy": "MEAN_REVERSION"
   },
   "next_day": {
     "signal": "BULLISH",
-    "confidence": 46,
-    "summary": "The next session is Monday 12/28, because 12/25 is a market holiday. Seasonal post-Christmas strength, bullish flow skew (P/C 0.487, calls $2.36B vs puts $1.15B) and VIX in contango favor a modest grind higher. Liquidity will be thin and gains are limited by the 7430 call wall and a 5.03% 10Y.",
-    "key_driver": "Positive GEX plus contango with a bullish call/put premium skew",
-    "primary_driver": "regime",
+    "confidence": 52,
+    "summary": "The next session is Mon Dec 28, because Dec 25 is a holiday. The PINNED regime favors a mild bullish drift with dip-buying by dealers. Call-side flow dominates ($1,064.7M calls vs $666.8M puts, P/C 0.626), and deep ITM SPY calls ($32.4M) outweigh deep ITM puts ($5.3M). CAG at 0.71 (BULL-DELUDED) offers a small contrarian bullish edge. The upside cap is the 7,435 call wall, and a rip through it would likely fade, so the target is only modestly above it.",
+    "key_driver": "PINNED regime mean reversion with call-dominant flow and call wall at 7,435",
+    "primary_driver": "flow",
     "predicted_prices": {
-      "SPY": 744.0,
-      "QQQ": 682.0,
+      "SPY": 743.8,
+      "QQQ": 683.0,
       "IWM": 269.0,
-      "NVDA": 142.3,
-      "AAPL": 346.0
+      "NVDA": 142.4,
+      "AAPL": 346.6
     },
     "predicted_range": [
       740.5,
-      747.0
+      746.5
     ],
-    "price_target_basis": "Call wall 7430 (SPX) \u2248 SPY 743, with a modest breach allowed. Call premium of $2,361M vs put premium of $1,149M. Pinned next-day range <=1.0% from the PINNED regime rules.",
+    "price_target_basis": "PUT/CALL WALL: SPX call wall 7,435 (SPY-equivalent 743.5) and put wall 7,400 (SPY-equivalent 740.0). Target sits slightly above the call wall. Range width is about 0.8%, inside the 1.0% PINNED limit.",
     "regime_strategy": "MEAN_REVERSION"
   },
   "long_term": {
     "signal": "BULLISH",
-    "confidence": 57,
-    "summary": "30-day base rate is about 74% positive, and the regime is a low-vol uptrend with VIX under 15 in contango. Risks are a 5.03% 10Y and 5.4% 30Y, a 106 DXY, and a contrarian CAG of 1.05 (BEAR-DELUDED, complacency), so I stay moderate. Deep ITM call stock-replacement in META ($40.6M), AMD ($50.8M) and NVDA ($25.2M) supports a bullish lean.",
-    "key_driver": "Low-vol uptrend with positive GEX, contango, and heavy deep ITM call accumulation in mega-cap tech",
+    "confidence": 60,
+    "summary": "The 30-day base rate is about 74% positive months and my own 30-day accuracy is 69.1%. VIX at 14.82 in contango, positive GEX, and a contrarian bullish CAG are supportive. Headwinds are a 5.03% 10Y / 5.43% 30Y yield, a DXY of 106.06, and recession-warning headlines (Leading Indicators downturn, weak new home sales). I expect a modest net gain of about 1.2% with a wide range.",
+    "key_driver": "Positive monthly base rate plus low VIX contango, offset by high long-end yields",
     "primary_driver": "regime",
     "predicted_prices": {
       "SPY": 752.0,
-      "QQQ": 690.0,
-      "IWM": 272.0,
+      "QQQ": 692.0,
+      "IWM": 273.0,
       "NVDA": 148.0,
       "AAPL": 352.0
     },
     "predicted_range": [
-      728.0,
-      765.0
+      722.0,
+      766.0
     ],
-    "price_target_basis": "Historical regime analog: the 30-day accuracy of 69.1% and a base rate of ~74% positive months imply a median move of about +1.3% (SPX ~7525 \u2248 SPY 752). The downside bound sits at SPY ~728, about 2% below the put wall at SPX 7400.",
+    "price_target_basis": "HISTORICAL REGIME ANALOG: my 30-day directional accuracy is 69.1% over 123 predictions, with a ~74% monthly positive base rate. Anchored to derived SPY 743.09 plus about 1.2% drift; the lower bound is about 3% below spot, near the 7,400 put-wall area.",
     "regime_strategy": "MEAN_REVERSION"
   },
-  "news_impact": "Headlines are mostly low-signal Seeking Alpha and MarketWatch personal-finance pieces. Constructive items include 'Christmas Eve rally lifts our stocks' and the AI/cybersecurity trade. The trending topic of macro inflation and rate confusion is a mild offset. Net effect is small and slightly positive, so headlines get little weight.",
-  "options_flow_impact": "Premium skews bullish (P/C 0.487, calls $2,361M vs puts $1,149M over 13,288 trades). SPX/SPXW are 87-97% multileg, so they reflect spread and hedge structure and are not directional. Single-name deep ITM call premium in AMD ($50.8M), META ($40.6M) and NVDA ($25.2M) is a bullish stock-replacement signal. The MSFT 2028-2029 $380 put sales are bullish or neutral (premium sold, only ~$0.08M each). MU shows $1.73B of premium that is 80% multileg, and OTM call clusters at $600-$720 are an upside bet.",
+  "news_impact": "The headlines are mostly low-information holiday and personal-finance items. The macro-relevant ones lean negative: 'Global Leading Indicators \u2013 Downturn Underway', 'New Home Sales Flashing a Recession Warning', and 'Industrial's AI Drag'. They are Seeking Alpha opinion pieces rather than hard data, and news skews negative by nature, so I give them little weight. The CAG 'Ignorance' elevation (z=+1.89, crowd overestimating risk) suggests the fear is overdone, which supports the bullish lean.",
+  "options_flow_impact": "Total premium is large ($33.0B session to date), but about $22B is SPX/SPXW with 81-96% multileg structure, which is spread and hedge construction rather than directional bets. The five top trades are deep ITM SPX calls (strikes $200-$1,200, Jan 15 2027), which are synthetic and not directional or price targets. Directional signal comes from the aggregate P/C of 0.626 and from SPY deep ITM calls ($32.4M) vs puts ($5.3M), NVDA ($12.1M vs $3.7M) and TSLA ($12.9M calls, no puts). AMD is balanced ($14.2M calls vs $15.1M puts). MU shows $3.14M of OTM calls at $600 against $1.84M of puts at $850.",
   "risks": [
-    "Thin half-day and post-holiday liquidity can cause outsized gaps despite positive GEX",
-    "10Y at 5.03%, 30Y at 5.43% and DXY at 106 are headwinds for QQQ and growth stocks",
-    "CAG of 1.05 (BEAR-DELUDED, fear z=-1.67) signals complacency, and VIX near 15 leaves little cushion for a vol spike",
-    "The data feed is internally inconsistent (SPY quote vs SPX, QQQ/NVDA levels vs history), so price anchors carry extra error"
+    "Thin holiday liquidity and the Dec 25 closure can produce gaps on Dec 28 that GEX pinning does not control",
+    "10Y at 5.03% and 30Y at 5.43% with DXY at 106: further yield rises would pressure QQQ and NVDA",
+    "Quote inconsistency: the SPY, QQQ and NVDA quotes do not line up with earlier prediction history, so levels may be stale"
   ],
   "benchmarks": {
     "SPY": {
       "intraday_bias": "BULLISH",
       "next_day_bias": "BULLISH",
       "long_term_bias": "BULLISH",
-      "analysis": "SPX 7427.07 implies SPY ~742.7, not the stale 739.13 quote. Spot is pinned between the 7400 put wall and the 7430 call wall with $844M positive GEX and contango. Expect a tight drift toward 743 into the early close, then a modest grind higher on 12/28.",
-      "key_driver": "Positive GEX pin with call wall 7430 / put wall 7400",
+      "analysis": "The SPY quote of $740.23 is 0.39% below SPX/10 = $743.09, so I trust SPX and anchor to $743.09. SPX 7,430.93 is pinned between the put wall 7,400 and call wall 7,435 with +$806M GEX and no flip level. This favors a tight range, mild upside drift, and fades near 743.5. Flow is call-skewed (P/C 0.626).",
+      "key_driver": "Positive GEX pin between 7,400 put wall and 7,435 call wall",
       "primary_driver": "regime",
-      "conflicting_signals": "CAG 1.05 BEAR-DELUDED (contrarian bearish), 10Y at 5.03%, call wall resistance at 7430, SPX premium mostly multileg hedging",
-      "predicted_price_2h": 742.8,
-      "predicted_price_nextday": 744.0,
+      "conflicting_signals": "10Y yield 5.03%, DXY 106.06, recession-warning headlines, and spot only 4 points below the call wall (limited upside)",
+      "predicted_price_2h": 743.2,
+      "predicted_price_nextday": 743.8,
       "predicted_price_30d": 752.0,
       "predicted_range_2h": [
-        741.9,
-        743.6
+        742.4,
+        743.9
       ],
       "predicted_range_nextday": [
         740.5,
-        747.0
+        746.5
       ],
-      "price_target_basis": "SPX call wall 7430 \u2248 SPY 743.0 and put wall 7400 \u2248 SPY 740.0. SPY derived from SPX spot 7427.07 / 10 = 742.71."
+      "price_target_basis": "PUT/CALL WALL: SPX call wall 7,435 (SPY 743.5) and put wall 7,400 (SPY 740.0); spot reconciled from SPX 7,430.93."
     },
     "QQQ": {
       "intraday_bias": "BULLISH",
       "next_day_bias": "BULLISH",
       "long_term_bias": "BULLISH",
-      "analysis": "QQQ at $680.32 benefits from deep ITM call accumulation in NVDA, META and AMD and from AI/cybersecurity themes. Positive GEX caps the intraday range. The elevated 10Y at 5.03% is a headwind for tech, so I keep the next-day target modest at about +0.25%.",
-      "key_driver": "Deep ITM call stock-replacement in mega-cap tech with a pinned regime",
-      "primary_driver": "flow",
-      "conflicting_signals": "Rate headwind (10Y 5.03%), DXY 106, and QQQ puts of $985M total premium at 48% multileg and 18% cross suggest partial hedging",
-      "predicted_price_2h": 680.6,
-      "predicted_price_nextday": 682.0,
-      "predicted_price_30d": 690.0,
+      "analysis": "QQQ quote $680.84 (the earlier $737 history looks stale or inconsistent, so I use the live quote). QQQ flow is $1.04B total, 47% multileg and 17% cross. It is a modest bullish tilt with positive GEX damping moves. Rates are a headwind for tech, so I keep confidence low.",
+      "key_driver": "Positive index GEX plus call-skewed aggregate flow",
+      "primary_driver": "regime",
+      "conflicting_signals": "10Y at 5.03% (rate-sensitive growth headwind), 'AI drag' headlines, QQQ quote inconsistent with prior history",
+      "predicted_price_2h": 681.1,
+      "predicted_price_nextday": 683.0,
+      "predicted_price_30d": 692.0,
       "predicted_range_2h": [
-        679.8,
-        681.4
+        679.9,
+        682.4
       ],
       "predicted_range_nextday": [
-        677.5,
-        685.0
+        676.5,
+        688.5
       ],
-      "price_target_basis": "Quote anchor of $680.32 with SPY-consistent pinned range (+/-0.5% next-day). Combined deep ITM call premium of $116M in AMD/META/NVDA/AAPL/TSLA supports a mild upside skew."
+      "price_target_basis": "HISTORICAL REGIME ANALOG: PINNED bullish accuracy 63.4%; target set about 0.3% above the quote at $680.84, scaled from the SPX call wall at 7,435 (+0.06% above spot)."
     }
   },
   "tickers_to_watch": [
     {
-      "ticker": "META",
-      "intraday_bias": "BULLISH",
-      "next_day_bias": "BULLISH",
-      "long_term_bias": "BULLISH",
-      "reasoning": "$40.59M in deep ITM calls ($300-$682 strikes, 18.8% ITM) is a stock-replacement long. A CNBC headline notes the Meta glasses setback is not a worry, and the Christmas Eve rally is constructive.",
-      "key_driver": "$40.59M deep ITM call stock replacement",
-      "primary_driver": "flow",
-      "conflicting_signals": "Glasses setback headline, and no OTM call cluster available as a price anchor",
-      "predicted_price_2h": 736.5,
-      "predicted_price_nextday": 739.0,
-      "predicted_price_30d": 760.0,
-      "predicted_range_2h": [
-        734.0,
-        738.5
-      ],
-      "price_target_basis": "Quote anchor of $736.03. The $682 upper strike of deep ITM calls is a floor below spot, so the downside is supported by the institutional long. Target is +0.4% next-day."
-    },
-    {
       "ticker": "NVDA",
       "intraday_bias": "BULLISH",
       "next_day_bias": "BULLISH",
       "long_term_bias": "BULLISH",
-      "reasoning": "NVDA was the second-largest single-name premium on both days ($1.93B today, $3.32B on 12/23) with only 21% multileg and 63% floor. $25.22M in deep ITM calls ($75-$123) is bullish stock replacement.",
-      "key_driver": "$1.93B premium today with low multileg share and $25.2M deep ITM calls",
+      "reasoning": "NVDA is the second-largest single-name flow at $2.13B (prior session $3.32B). Deep ITM calls ($12.1M, strikes $80-$129) outweigh deep ITM puts ($3.7M). Floor share is 66%, which indicates pre-arranged blocks and dealer facilitation rather than aggressive ISO, since ISO is only 0.3%. There is no earnings event within 3 days.",
+      "key_driver": "Deep ITM call premium $12.1M vs puts $3.7M",
       "primary_driver": "flow",
-      "conflicting_signals": "63% floor share implies dealer-facilitated blocks that could be hedges; the $141.40 quote conflicts with the $230 levels in recent history, so the price anchor is uncertain",
-      "predicted_price_2h": 141.5,
-      "predicted_price_nextday": 142.5,
+      "conflicting_signals": "Floor-heavy flow could be hedging; NVDA quote ($141.83) is inconsistent with prior history ($231)",
+      "predicted_price_2h": 141.9,
+      "predicted_price_nextday": 142.4,
       "predicted_price_30d": 148.0,
       "predicted_range_2h": [
-        140.6,
-        142.3
+        141.2,
+        142.5
       ],
-      "price_target_basis": "Quote anchor of $141.40. The deep ITM call strikes are $75-$123, with the top strike of $123 as the nearest institutional floor, ~13% below spot. Target is +0.8% next-day, reflecting a wider range than the index."
+      "price_target_basis": "OPTIONS FLOW: deep ITM call cluster $12.11M (strikes $80-$129) vs $3.68M puts; target = spot $141.83 + ~0.4%, widened for the quote inconsistency."
     },
     {
-      "ticker": "AMD",
+      "ticker": "MU",
       "intraday_bias": "BULLISH",
       "next_day_bias": "BULLISH",
       "long_term_bias": "BULLISH",
-      "reasoning": "$50.79M in deep ITM calls ($150-$455) and a $1.23M ATM $475 call cluster (1 trade) favor the upside. $3.09M in deep ITM puts at $920-$940 is a bearish hedge but small relative to calls (16:1).",
-      "key_driver": "$50.8M deep ITM call stock-replacement vs $3.1M deep ITM puts",
+      "reasoning": "MU has $2.08B of premium (76% multileg). The OTM call wall is $600 with $3.14M across 2 trades and $660 with $2.21M, against a put wall at $850 with $1.84M. This is a large put/call strike spread that mixes upside calls with distant puts, so it reads more as a structured position than a clean directional bet.",
+      "key_driver": "OTM call clusters at $600 ($3.14M) and $660 ($2.21M)",
       "primary_driver": "flow",
-      "conflicting_signals": "$3.09M deep ITM puts as hedge or synthetic short; only one trade in the ATM call cluster",
-      "predicted_price_2h": 482.8,
-      "predicted_price_nextday": 485.0,
-      "predicted_price_30d": 500.0,
+      "conflicting_signals": "$850-$900 put clusters ($1.84M, $1.54M, $1.47M) suggest hedged or collar-like structure; 76% multileg",
+      "predicted_price_2h": 0.0,
+      "predicted_price_nextday": 0.0,
+      "predicted_price_30d": 0.0,
       "predicted_range_2h": [
-        480.0,
-        485.0
+        0.0,
+        0.0
       ],
-      "price_target_basis": "ATM call wall at $475 ($1.23M, 1 trade) sits ~1.5% below spot at $482.32 and acts as support. Target of $485 is +0.55% next-day."
+      "price_target_basis": "No live MU quote in the data, so no point price is given. The call wall is $600 ($3.14M, 2 trades) and the put wall is $850 ($1.84M); direction only."
+    },
+    {
+      "ticker": "AMD",
+      "intraday_bias": "NEUTRAL",
+      "next_day_bias": "BULLISH",
+      "long_term_bias": "BULLISH",
+      "reasoning": "AMD ($481.10) has balanced deep ITM flow ($14.18M calls vs $15.12M puts) and ATM put clusters at $490 ($0.76M) and $488 ($0.69M) that act as local resistance. The prior history shows the AMD intraday call was right (+0.45%). Slight bullish lean for the next session only.",
+      "key_driver": "Balanced deep ITM structure with ATM put wall at $490",
+      "primary_driver": "flow",
+      "conflicting_signals": "ATM puts at $488-$490 cap the upside; deep ITM puts of $15.12M roughly equal calls",
+      "predicted_price_2h": 481.3,
+      "predicted_price_nextday": 483.5,
+      "predicted_price_30d": 495.0,
+      "predicted_range_2h": [
+        479.5,
+        483.0
+      ],
+      "price_target_basis": "PUT WALL: $490 strike ($0.76M, 1 trade) and $488 ($0.69M); next-day target is held under $490."
     }
   ],
   "trade_ideas": [
     {
-      "idea": "Buy a post-holiday call on SPY, riding the pinned drift higher into the next session",
+      "idea": "Buy SPY calls on a dip toward the SPX put wall, targeting the call-wall area and a later drift higher",
       "ticker": "SPY",
-      "type": "calls",
-      "timeframe": "next-day",
-      "thesis": "Positive GEX of $844M, VIX 14.95 in contango, and a bullish P/C of 0.487 with the PINNED regime bullish tilt (63.4%) favor a modest upside drift. The call wall at SPX 7430 is the first hurdle.",
-      "risk": "Thin liquidity, theta decay over the holiday, call wall resistance, and the 10Y at 5.03%",
-      "instrument": "SPY $745 calls exp Jan 15, 2027",
-      "entry_zone": "SPY $741.5-$743.5 (ref SPX 7415-7435)",
-      "stop_invalidation": "SPY closes below $739.5 (below the SPX 7400 put wall)",
-      "target": "SPY $748",
-      "risk_reward": "1:1.8"
-    },
-    {
-      "idea": "Own NVDA upside via a call, following the deep ITM call accumulation",
-      "ticker": "NVDA",
       "type": "calls",
       "timeframe": "30-day",
-      "thesis": "NVDA drew $1.93B of premium today and $3.32B yesterday, with $25.2M in deep ITM call stock replacement. A low-vol uptrend regime supports continuation.",
-      "risk": "Floor-heavy flow (63%) could be dealer hedging, and the quoted price is inconsistent with recent history",
-      "instrument": "NVDA $145 calls exp Jan 15, 2027",
-      "entry_zone": "NVDA $140.0-$142.0",
-      "stop_invalidation": "NVDA closes below $136",
-      "target": "NVDA $150",
-      "risk_reward": "1:2.2"
+      "thesis": "PINNED regime (63.4% bullish accuracy in backtest), positive GEX +$806M, P/C 0.626, VIX 14.82 in contango, and a ~74% base rate for positive months.",
+      "risk": "A yield spike (10Y above 5.03%) or a break of the 7,400 put wall could flip dealer gamma and amplify downside.",
+      "instrument": "SPY $745 calls, exp Jan 15 2027",
+      "entry_zone": "SPY $740.00-$743.50",
+      "stop_invalidation": "SPY closes below $736 (about SPX 7,360, under the 7,400 put wall)",
+      "target": "SPY $752",
+      "risk_reward": "1:2"
     }
   ],
-  "notable_divergences": [
-    {
-      "ticker": "SPY",
-      "signal": "BULLISH",
-      "flow_direction": "mixed (index flow is hedging-heavy)",
-      "detail": "CAG of 1.05 BEAR-DELUDED while SPX and SPXW show $19.1B of premium that is 87-97% multileg",
-      "description": "Crowd complacency (fear z=-1.67) offers a contrarian bearish edge, while GEX, contango and single-name call flow are bullish. The index flow is mainly spread and hedge construction, so it does not confirm either direction, and I keep the call at modest conviction.",
-      "inputs_conflicting": "CAG vs regime and flow",
-      "significance": "medium",
-      "expirations": []
-    },
-    {
-      "ticker": "AMD",
-      "signal": "BULLISH",
-      "flow_direction": "bearish",
-      "detail": "$3.09M in deep ITM puts ($920-$940) vs $50.79M deep ITM calls",
-      "description": "Deep ITM puts at a ~93% ITM average read as a large hedge or synthetic short, but they are dwarfed by the call side, so the net lean stays bullish.",
-      "inputs_conflicting": "deep ITM put hedge vs deep ITM call replacement",
-      "significance": "low",
-      "expirations": []
-    }
-  ],
+  "notable_divergences": [],
   "earnings_warnings": {},
   "magnitude_flags": [
     {
       "ticker": "SPX",
-      "flag": "OUTSIZED_MOVE_EXPECTED",
-      "basis": "$14.9B of SPX premium today (97% multileg, 67% floor) vs $8.5B on 12/23, a large volatility and hedge positioning build into the holiday. Pinned GEX argues for a muted spot move, so treat this as a hedging signal rather than a breakout signal."
+      "flag": "STRUCTURAL_NOT_DIRECTIONAL",
+      "basis": "Top trades: five deep ITM SPX calls expiring 2027-01-15 with premiums $8.7M-$10.1M each (strikes $200-$1,200, 14 contracts each, 96% multileg). This is synthetic or spread construction and carries no directional or price-target weight."
     },
     {
       "ticker": "MU",
       "flag": "OUTSIZED_MOVE_EXPECTED",
-      "basis": "$1.73B total premium, with OTM call clusters of $11.6M at $600, $7.52M at $700, and $6.89M at $715"
-    },
-    {
-      "ticker": "NVDA",
-      "flag": "OUTSIZED_MOVE_EXPECTED",
-      "basis": "$1.93B of premium today after $3.32B on 12/23, with $25.2M in deep ITM calls"
+      "basis": "$2.08B total premium; OTM call clusters $3.14M at $600 and $2.21M at $660 versus put clusters $1.84M at $850, $1.54M at $900 and $1.47M at $890"
     }
   ],
   "signal_attribution": {
-    "primary_driver": "gex",
+    "primary_driver": "options_flow",
     "weights": {
       "headlines": {
-        "weight": 0.05,
-        "values_cited": "25 headlines, mostly low-signal personal finance and Seeking Alpha; 'Christmas Eve rally lifts our stocks'",
-        "influence": "Slightly constructive tone, but almost no actionable macro content, so very little weight."
+        "weight": 0.08,
+        "values_cited": "24 headlines, mostly holiday and personal finance; macro items 'Global Leading Indicators \u2013 Downturn Underway', 'New Home Sales Flashing A Recession Warning'",
+        "influence": "Slightly negative macro tone, but low-quality opinion pieces; CAG shows crowd fear is overdone, so weight stays small."
       },
       "options_flow": {
         "weight": 0.2,
-        "values_cited": "P/C 0.487, calls $2,361M vs puts $1,149M, 13,288 trades; deep ITM calls AMD $50.8M, META $40.6M, NVDA $25.2M",
-        "influence": "Single-name stock replacement is a bullish tilt, while SPX multileg flow (97%) is neutral hedging, which limits conviction."
+        "values_cited": "P/C 0.626, calls $1,064.7M vs puts $666.8M, 10,352 trades; SPY deep ITM calls $32.4M vs puts $5.3M; NVDA deep ITM calls $12.1M vs puts $3.7M",
+        "influence": "Call-skewed aggregate flow supports the bullish lean. SPX/SPXW multileg flow (81-96%) is discounted as hedging."
       },
       "gex": {
-        "weight": 0.22,
-        "values_cited": "Net GEX +$844M, call wall 7430, put wall 7400, spot 7427.07, flip None",
-        "influence": "Dealer hedging pins price between the walls, giving tight targets and a mean-reversion approach with a drift toward the call wall."
+        "weight": 0.18,
+        "values_cited": "Net GEX +$806M, call wall 7,435, put wall 7,400, spot 7,430.93, no flip",
+        "influence": "Dealers suppress volatility and cap upside at the call wall, producing tight targets and a mild upward pin."
       },
       "vix_structure": {
-        "weight": 0.1,
-        "values_cited": "VIX 14.95, VX2/VX1 +5.4% contango",
-        "influence": "Contango confirms the absence of stress and supports a modest upside bias. It was underweighted last cycle, so the weight is raised."
+        "weight": 0.12,
+        "values_cited": "VIX 14.82, contango +5.3% VX2/VX1",
+        "influence": "Contango means no stress signal, which is consistent with the bullish lean. Prior feedback flagged vix_structure as underweighted, so weight is raised."
       },
       "vol_regime": {
-        "weight": 0.15,
-        "values_cited": "PINNED, confidence 29%, backtest 63.0% accuracy, bull 63.4% vs bear 61.5%",
-        "influence": "Dictates the bullish tilt, tight ranges, and low confidence because the regime confidence is only 29%."
+        "weight": 0.14,
+        "values_cited": "PINNED, regime confidence 28%, backtest 63.0% accuracy, bullish 63.4%",
+        "influence": "Sets the mean-reversion strategy, bullish preference, and tight ranges; low regime confidence limits conviction."
       },
       "prediction_feedback": {
         "weight": 0.1,
-        "values_cited": "Intraday 48.9%, next-day 52.8%, 30-day 69.1%; overall 52.9%; last cycle NEUTRAL\u2192DOWN wrong on -0.20% moves",
-        "influence": "Caps confidence below 50 for intraday and discourages neutral abstention."
+        "values_cited": "Overall 52.9%, intraday 48.9%, next-day 52.8%, 30-day 69.1%; bearish accuracy 44.8% vs bullish 54.9%",
+        "influence": "Caps confidence at 33/52/60 and supports avoiding bearish calls."
       },
       "event_trees": {
         "weight": 0.0,
-        "values_cited": "No event tree data supplied this cycle",
-        "influence": "Zero weight because there is no event tree input."
+        "values_cited": "No event tree data provided this cycle",
+        "influence": "Zero weight because no event tree inputs were supplied."
       },
       "price_data": {
         "weight": 0.18,
-        "values_cited": "SPX 7427.07 \u2192 SPY \u2248742.71 vs quote 739.13 (0.48% gap); QQQ 680.32; low_vol_uptrend; 10Y 5.03%, DXY 106.04",
-        "influence": "Used for anchors after reconciliation, but the feed inconsistency and the rate headwind reduce the weight versus last cycle."
+        "values_cited": "SPX 7,430.93 vs SPY quote $740.23 (derived $743.09), 10Y 5.028%, DXY 106.064, QQQ $680.84, low_vol_uptrend",
+        "influence": "Spot at the call wall and the reconciliation to SPX set the anchor. High yields and a strong dollar temper confidence."
       }
     },
     "weights_sum": 1.0,
-    "reasoning_chain": "Positive GEX of $844M with spot 7427 pinned between a 7400 put wall and a 7430 call wall \u2192 contango VIX of 14.95 confirms no stress \u2192 PINNED regime backtest favors a bullish tilt with tight ranges \u2192 single-name deep ITM call accumulation supports upside while SPX multileg flow stays neutral \u2192 CAG BEAR-DELUDED and 10Y 5.03% limit conviction \u2192 low-confidence bullish calls anchored to SPX-derived SPY 742.7."
+    "reasoning_chain": "Positive GEX (+$806M) with VIX contango pins SPX between the 7,400 put wall and 7,435 call wall, suppressing volatility. This is the PINNED regime where bullish mean-reversion calls backtest at 63.4%. Call-skewed aggregate flow (P/C 0.626) and a contrarian bullish CAG add a mild upward lean, while 5.03% yields and recession-warning headlines cap conviction. Prediction feedback (52.9% overall) forces confidence to stay MEDIUM or lower. The result is a small bullish drift with tight targets, no HIGH-confidence calls, and the Dec 25 holiday closure acknowledged."
   },
-  "generated_at": "2026-12-24T17:45:01Z",
-  "next_update": "2026-12-24T19:45:01Z",
+  "generated_at": "2026-12-24T23:35:50Z",
+  "next_update": "2026-12-25T01:35:50Z",
   "model_used": "claude-sonnet-5-5",
   "prices_at_generation": {
-    "SPY": 739.13,
-    "QQQ": 680.32,
-    "IWM": 268.21,
-    "AAPL": 344.82,
-    "NVDA": 141.395,
-    "TSLA": 393.33,
-    "META": 736.029,
-    "MSFT": 464.39,
-    "AMD": 482.32,
-    "AMZN": 273.18,
+    "SPY": 740.23,
+    "QQQ": 680.84,
+    "IWM": 268.07,
+    "AAPL": 345.67,
+    "NVDA": 141.83,
+    "TSLA": 393.52,
+    "META": 736.89,
+    "MSFT": 466.63,
+    "AMD": 481.1,
+    "AMZN": 274.21,
     "NKY": 60615.39,
     "KOSPI": 5246.43,
     "TAIEX": 38040.02,
     "TOPIX": 412.9,
-    "GOLD": 3647.5,
-    "SILVER": 42.755,
-    "WTI": 81.05,
-    "BRENT": 88.18,
-    "VIX": 14.98,
-    "10Y_YIELD": 5.032,
-    "30Y_YIELD": 5.435,
-    "3M_YIELD": 4.332,
-    "DXY": 106.041,
-    "captured_at": "2026-12-24T17:45:01Z"
+    "GOLD": 3646.7,
+    "SILVER": 42.753,
+    "WTI": 80.93,
+    "BRENT": 88.22,
+    "VIX": 14.82,
+    "10Y_YIELD": 5.028,
+    "30Y_YIELD": 5.432,
+    "3M_YIELD": 4.33,
+    "DXY": 106.064,
+    "captured_at": "2026-12-24T23:35:50Z",
+    "MU": 760.19
   },
   "regime": "low_vol_uptrend",
   "signal_snapshot": {
-    "pc_ratio": 0.487,
+    "pc_ratio": 0.626,
     "flow_sentiment": "BULLISH",
-    "top_flow_summary": "MSFT $0.1M P, MSFT $0.1M P, MSFT $0.1M P",
-    "vix": 14.98,
+    "top_flow_summary": "SPX $10.1M C, SPX $9.6M C, SPX $9.3M C",
+    "vix": 14.82,
     "news_headlines": [
-      "The Missing Trigger For A Tripadvisor Short Squeeze",
-      "Park Aerospace: The Big Pullback Offers A Long-Term Buying Opportunity",
-      "A Geopolitical Year Ahead"
+      "UAE \u2018Spy Sheikh\u2019 gives up 49% stake in Trump family\u2019s proposed crypto bank, source says",
+      "Business is booming in the year-round Christmas town",
+      "I\u2019m the Secret Santa for an unpopular co-worker. Do I buy him a $25 copy of \u2018How to Win Friends and Influence People\u2019?"
     ],
     "regime": "low_vol_uptrend"
   },
@@ -340,14 +301,14 @@
     "headlines_count": 25,
     "trends_count": 10,
     "trends_sample": [
-      "AI Cybersecurity Threat Acceleration",
-      "Global Energy Transition and Geopolitical Risk",
-      "Domestic Construction and Housing Cycle Outlook"
+      "AI's Accelerating Cyber Risk",
+      "Macro Signs of Economic Downturn",
+      "Infrastructure and Low Volatility Plays"
     ],
-    "flow_trades": 13288,
-    "top_trades": 10,
+    "flow_trades": 10352,
+    "top_trades": 5,
     "sentiment": "BULLISH",
-    "pc_ratio": 0.487,
+    "pc_ratio": 0.626,
     "price_source": "Yahoo",
     "feedback_patterns": 0,
     "strike_clusters": true
